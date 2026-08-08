@@ -1,0 +1,33 @@
+body {
+    padding: 0;
+    margin: 0;
+}
+
+.search-engine {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 30px;
+    margin-top: 10px;
+}
+.search-engine input {
+    width: 70%;
+    height: 50px;
+    border: 1px solid;
+    padding: 2px 15px;
+    font-size: 16px;
+    outline: none;
+    background-color: #fff;
+    color: #555;
+}
+.search-engine button {
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 12px 15px;
+    font-size: 20px;
+    background-color: #000;
+    color: #fff;
+}
