@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Search from "../search/index.jsx";
+import CurrentWeather from "../CurrentWeather/index.jsx";
 
 export default function Weather() {
   const [search, setSearch] = useState("");
@@ -52,6 +53,7 @@ export default function Weather() {
        }
 
       const result = await weatherResponse.json();
+      console.log(result)
       setWeather(result);
     } catch (error) {
       console.log(error.message);
@@ -82,66 +84,66 @@ export default function Weather() {
       <div>
         <h1>Weather Now</h1>
       </div>
-      <div>
-        <h1>How's the sky looking today</h1>
-        <Search
-          search={search}
-          setSearch={setSearch}
-          handleSearch={handleSearch}
-        />
+      <h1>How's the sky looking today</h1>
+      <Search
+        search={search}
+        setSearch={setSearch}
+        handleSearch={handleSearch}
+      />
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "2fr 1fr",
+          gap: "15px",
+          margin: "20px auto",
+          maxWidth: 1200,
+        }}
+      >
         <div>
           <div>
-            <h2>
-              {geo?.name}, <span>{geo?.country}</span>
-            </h2>
-            <p>{weather?.current?.temperature_2m}°C</p>
+            <CurrentWeather
+              geo={geo}
+              current={weather.current}
+              current_units={weather.current_units}
+            />
           </div>
-          <div>
-            {/* later i will craete component  */}
-            <p>
-              Feels like:
-              {weather?.current?.apparent_temperature}°C
-            </p>
+          <>
+              <h1>Daily Forecast</h1>
+            <div style={{ display: "flex", justifyContent: "space-between" }}>
+              {weather?.daily?.time?.map((date, index) => {
+                const day = new Date(date).toLocaleDateString("en-US", {
+                  weekday: "short",
+                });
 
-            <p>
-              Humidity:
-              {weather?.current?.relative_humidity_2m}%
-            </p>
+                return (
+                  <div key={date}>
+                    <h3>{day}</h3>
 
-            <p>
-              Wind:
-              {weather?.current?.wind_speed_10m} km/h
-            </p>
-            <p>
-              Percipitation:
-              {weather?.utc_offset_seconds} mm
-            </p>
-          </div>
-          <div>
-            <h1>Daily Forecast</h1>
-            <div>
-              {/* later i will craete component  */}
-              {/* <div>
-                <h2>{daily?.day}</h2>
-                <p>{daily?.temp}°</p>
-                <p>{daily?.feels_like}°</p>
-                <p>{daily?.icon}°</p>
-              </div> */}
+                    <div>
+                      <p>{weather.daily.temperature_2m_max[index]}°</p>
+                      <p>{weather.daily.temperature_2m_min[index]}°</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          </div>
+          </>
         </div>
         <div>
           <h1>Hourly Forecast</h1>
-          <div>
-            {/* later i will craete component  */}
-            {/* <div>
-              <h2>{weather?.hourly?.day}</h2>
-              <p>{weather?.hourly?.icon}°</p>
-              <div>
-              <p>{weather?.hourly?.feels_like}°</p>
+          {weather?.hourly?.time.slice(0, 8).map((time, index) => {
+            console.log(time);
+            const timeHr = new Date(time).toLocaleTimeString("en-US", {
+              hour: "numeric",
+            });
+            console.log(timeHr);
+            return (
+              <div key={time} style={{ display: "flex", justifyContent: "space-between", maxWidth: 200 }}>
+                <p>{timeHr}</p>
+                <p>{weather.hourly.temperature_2m[index]}°</p>
               </div>
-            </div> */}
-          </div>
+            );
+          })}
         </div>
       </div>
     </div>
